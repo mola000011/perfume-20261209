@@ -21,7 +21,12 @@ NOTES = (
 )
 
 
+PHASE_GRAMS = (0.6, 1.35, 1.05)  # top / heart / base, 20/45/35% of 3g
+
+
 def validate(line: str) -> None:
+    if round(sum(PHASE_GRAMS), 2) != 3.0:
+        raise ValueError("phase grams must sum to 3.0g")
     if len(line) != EXPECTED_CHARS:
         raise ValueError(f"expected {EXPECTED_CHARS} chars, got {len(line)}")
     if not 1 <= len(line) <= MAX_CHARS:
